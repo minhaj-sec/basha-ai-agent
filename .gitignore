@@ -2,3 +2,4 @@ venv/
 model/
 *.zip
 __pycache__/
+*.save
