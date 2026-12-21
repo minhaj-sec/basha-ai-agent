@@ -1,0 +1,40 @@
+import ollama, subprocess
+
+tools = [{
+ype": "function",
+    "function": {
+        "name": "port_scan",
+        "description": "Scan open ports of localhost (lab only).",
+        "parameters": {
+            "type": "object",
+            "properties": {"host": {"type": "string"}},
+            "required": ["host"],
+        },
+    },
+}]
+
+def port_scan(host):
+    if host not in ("127.0.0.1", "localhost"):
+        return "Only localhost allowed."
+    r = subprocess.run(["nmap", "-F", host],
+                       capture_output=True, text=True)
+    return r.stdout
+
+messages = [
+    {"role": "system",
+     "content": "You are a cybersecurity assistant. Reply in Malayalam."},
+    {"role": "user", "content": input("പറയൂ: ")},
+]
+
+while True:
+    res = ollama.chat(model="llama3.2:3b",
+                      messages=messages, tools=tools)
+    msg = res["message"]
+    messages.append(msg)
+    if not msg.get("tool_calls"):
+        print(msg["content"])
+        break
+    for call in msg["tool_calls"]:
+        out = port_scan(**call["function"]["arguments"])
+        messages.append({"role": "tool", "content": out})
+0
