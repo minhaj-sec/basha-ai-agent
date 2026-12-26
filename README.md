@@ -24,7 +24,9 @@ Small language models invent things. So in Basha the **code decides which tool t
 Voice mode (`voice_agent.py`) understands the same commands as single spoken words: scan, versions, logs, processes, connections, stop.
 
 ## Example
+## Demo
 
+![Basha running on Kali Linux](demo.png)
     Minhaj: scan
 
     --- REAL nmap output ---
