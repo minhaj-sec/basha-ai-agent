@@ -73,13 +73,16 @@ HINTS = {
     "wrapper-2.0": "desktop panel plugin helper",
     "kswapd0": "kernel memory manager",
     "systemd": "system and service manager",
+    "zsh": "your terminal shell (where you type commands)",
+    "bash": "your terminal shell (where you type commands)",
 }
 
 
 def processes():
     out = run(["ps", "-eo", "pid,user,%cpu,%mem,comm",
                "--sort=-%cpu"])[0]
-    rows = out.splitlines()[1:6]
+    rows = [r for r in out.splitlines()[1:]
+            if r.strip() and r.split(None, 4)[-1].strip() != "ps"][:5]
     lines = []
     for i, r in enumerate(rows, 1):
         p = r.split(None, 4)
